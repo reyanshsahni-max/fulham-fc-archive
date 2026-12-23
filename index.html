@@ -1,67 +1,123 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fulham FC Archive & Premier League Hub (2022/23–2026/27)</title>
+  <title>Fulham FC Hub — Standings, Archives, Fixtures & News (2022/23–2026/27)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    .tab-btn.active { border-bottom: 2px solid #111827; color: #111827; font-weight: 600; }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .crest-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 9999px;
+      border: 2px solid #e5e7eb;
+      background: #111827;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen">
-  <header class="bg-neutral-950 text-white border-b border-neutral-800">
-    <div class="max-w-6xl mx-auto px-4 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div>
-        <p class="text-xs uppercase tracking-widest text-neutral-400">Craven Cottage Archive</p>
-        <h1 class="text-2xl font-bold">Fulham FC Statistics & News Hub</h1>
+<body class="bg-slate-100 text-slate-900 antialiased">
+  <!-- Top Broadcast Bar -->
+  <div class="bg-neutral-950 text-neutral-300 text-xs border-b border-neutral-800">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span class="px-2 py-0.5 rounded bg-red-600 text-white font-semibold uppercase tracking-wide">Match Hub</span>
+        <span>Premier League · Craven Cottage · 2022/23–2026/27</span>
       </div>
-      <div id="syncStatus" class="text-xs px-3 py-1.5 rounded bg-neutral-900 border border-neutral-700 text-neutral-300">
-        Using verified MW16 snapshot (Dec 23, 2026)
+      <div id="syncStatus" class="text-neutral-400">
+        Snapshot active: MW16 (Dec 23, 2026) · Awaiting ./data/latest-pl.json
       </div>
     </div>
-    <nav class="max-w-6xl mx-auto px-4 flex gap-6 text-sm text-neutral-400">
-      <button class="tab-btn active py-3" data-tab="standings">Standings & Filters</button>
-      <button class="tab-btn py-3" data-tab="archives">Season Archives</button>
-      <button class="tab-btn py-3" data-tab="fixtures">Fixtures & Results</button>
-      <button class="tab-btn py-3" data-tab="managers">Managers</button>
-    </nav>
+  </div>
+
+  <!-- Main Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="crest-badge" aria-label="Fulham FC Crest">FFC</div>
+        <div>
+          <h1 class="text-2xl font-extrabold tracking-tight text-slate-950">Fulham FC Statistics &amp; News Archive</h1>
+          <p class="text-sm text-slate-600">Interactive 20-team Premier League table, historical seasons, manager timeline &amp; Boxing Day coverage</p>
+        </div>
+      </div>
+      <nav class="flex flex-wrap gap-2 text-sm font-medium">
+        <a href="#standings" class="px-3 py-1.5 rounded-lg bg-slate-950 text-white">Standings</a>
+        <a href="#fixtures-news" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 hover:bg-slate-200">Fixtures &amp; News</a>
+        <a href="#archives" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 hover:bg-slate-200">Archives</a>
+        <a href="#managers" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 hover:bg-slate-200">Managers</a>
+      </nav>
+    </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 py-8 space-y-8">
-    <!-- STANDINGS TAB -->
-    <section id="tab-standings" class="space-y-4">
-      <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-wrap gap-4 items-end">
+  <main class="max-w-7xl mx-auto px-4 py-8 space-y-10">
+    <!-- Quick KPI Strip -->
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="bg-white border border-slate-200 rounded-xl p-4">
+        <div class="text-xs uppercase tracking-wider text-slate-500">2026/27 Position</div>
+        <div class="text-2xl font-extrabold mt-1">17th <span class="text-sm font-medium text-slate-500">(13 pts)</span></div>
+        <div class="text-xs text-slate-500 mt-1">2W · 7D · 7L after MW16</div>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-xl p-4">
+        <div class="text-xs uppercase tracking-wider text-slate-500">Next Fixture</div>
+        <div class="text-lg font-bold mt-1">vs. Brighton</div>
+        <div class="text-xs text-slate-500 mt-1">Sat, Dec 26 · 16:00 CET</div>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-xl p-4">
+        <div class="text-xs uppercase tracking-wider text-slate-500">Following Match</div>
+        <div class="text-lg font-bold mt-1">vs. Arsenal</div>
+        <div class="text-xs text-slate-500 mt-1">Wed, Dec 30 · 20:30 CET</div>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-xl p-4">
+        <div class="text-xs uppercase tracking-wider text-slate-500">Current Manager</div>
+        <div class="text-lg font-bold mt-1">Marco Silva</div>
+        <div class="text-xs text-slate-500 mt-1">In charge since 2021</div>
+      </div>
+    </section>
+
+    <!-- STANDINGS SECTION -->
+    <section id="standings" class="space-y-4">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <label for="seasonSelect" class="block text-xs font-medium text-slate-500 mb-1">Season</label>
-          <select id="seasonSelect" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
-            <option value="2026/27" selected>2026/27 Premier League</option>
-            <option value="2025/26">2025/26 Archive Summary</option>
-            <option value="2024/25">2024/25 Archive Summary</option>
-            <option value="2023/24">2023/24 Archive Summary</option>
-            <option value="2022/23">2022/23 Archive Summary</option>
-          </select>
+          <h2 class="text-xl font-bold text-slate-950">Premier League Standings</h2>
+          <p class="text-sm text-slate-600">Filter by season, gameweek, and venue split. Automatically hydrates from <code>./data/latest-pl.json</code> when present.</p>
         </div>
-        <div>
-          <label for="gameweekSelect" class="block text-xs font-medium text-slate-500 mb-1">Gameweek</label>
-          <select id="gameweekSelect" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white"></select>
-        </div>
-        <div>
-          <label for="venueSelect" class="block text-xs font-medium text-slate-500 mb-1">Venue Split</label>
-          <select id="venueSelect" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
-            <option value="ALL" selected>All Matches</option>
-            <option value="HOME">Home Only</option>
-            <option value="AWAY">Away Only</option>
-          </select>
+        <div class="bg-white border border-slate-200 rounded-xl p-3 flex flex-wrap gap-3 items-end">
+          <div>
+            <label for="seasonSelect" class="block text-[11px] font-semibold uppercase text-slate-500 mb-1">Season</label>
+            <select id="seasonSelect" class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-white">
+              <option value="2026/27" selected>2026/27</option>
+              <option value="2025/26">2025/26</option>
+              <option value="2024/25">2024/25</option>
+              <option value="2023/24">2023/24</option>
+              <option value="2022/23">2022/23</option>
+            </select>
+          </div>
+          <div>
+            <label for="gameweekSelect" class="block text-[11px] font-semibold uppercase text-slate-500 mb-1">Gameweek</label>
+            <select id="gameweekSelect" class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-white"></select>
+          </div>
+          <div>
+            <label for="venueSelect" class="block text-[11px] font-semibold uppercase text-slate-500 mb-1">Venue</label>
+            <select id="venueSelect" class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-white">
+              <option value="ALL" selected>All Matches</option>
+              <option value="HOME">Home</option>
+              <option value="AWAY">Away</option>
+            </select>
+          </div>
         </div>
       </div>
 
-      <div id="seasonNote" class="text-sm text-slate-600 bg-slate-100 border border-slate-200 rounded-lg px-4 py-3"></div>
+      <div id="seasonNote" class="text-sm text-slate-700 bg-white border border-slate-200 rounded-xl px-4 py-3"></div>
 
-      <div class="bg-white border border-slate-200 rounded-xl overflow-x-auto">
+      <div class="bg-white border border-slate-200 rounded-xl overflow-x-auto shadow-sm">
         <table class="w-full text-sm text-left">
-          <thead class="bg-slate-100 text-slate-600 uppercase text-xs">
+          <thead class="bg-slate-900 text-white text-xs uppercase tracking-wider">
             <tr>
               <th class="py-3 px-3">#</th>
               <th class="py-3 px-3">Club</th>
@@ -80,35 +136,46 @@
       </div>
     </section>
 
-    <!-- ARCHIVES TAB -->
-    <section id="tab-archives" class="hidden space-y-4">
-      <div class="flex flex-wrap gap-2" id="archiveButtons"></div>
-      <div id="archiveCard" class="bg-white border border-slate-200 rounded-xl p-6 space-y-2"></div>
-    </section>
-
-    <!-- FIXTURES TAB -->
-    <section id="tab-fixtures" class="hidden grid md:grid-cols-2 gap-6">
+    <!-- FIXTURES, RESULTS & NEWS -->
+    <section id="fixtures-news" class="grid lg:grid-cols-3 gap-6">
       <div class="bg-white border border-slate-200 rounded-xl p-5">
-        <h2 class="font-semibold text-lg mb-3">Upcoming Fulham Fixtures</h2>
+        <h2 class="text-lg font-bold mb-3">Upcoming Fixtures</h2>
         <ul id="upcomingList" class="divide-y divide-slate-100 text-sm"></ul>
       </div>
       <div class="bg-white border border-slate-200 rounded-xl p-5">
-        <h2 class="font-semibold text-lg mb-3">Recent Results (Dec 2026)</h2>
+        <h2 class="text-lg font-bold mb-3">Recent Results (Dec 2026)</h2>
         <ul id="resultsList" class="divide-y divide-slate-100 text-sm"></ul>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-xl p-5">
+        <h2 class="text-lg font-bold mb-3">News &amp; Notes</h2>
+        <ul id="newsList" class="space-y-3 text-sm"></ul>
       </div>
     </section>
 
-    <!-- MANAGERS TAB -->
-    <section id="tab-managers" class="hidden">
-      <div class="bg-white border border-slate-200 rounded-xl p-6">
-        <h2 class="font-semibold text-lg mb-4">Manager Timeline</h2>
-        <ul id="managersList" class="space-y-3 text-sm"></ul>
+    <!-- SEASON ARCHIVES -->
+    <section id="archives" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-slate-950">Season Archives (2022/23–2026/27)</h2>
+          <p class="text-sm text-slate-600">Select a campaign to inspect its headline summary and key notes.</p>
+        </div>
+        <div id="archiveButtons" class="flex flex-wrap gap-2"></div>
       </div>
+      <div id="archiveCard" class="bg-white border border-slate-200 rounded-xl p-6"></div>
+    </section>
+
+    <!-- MANAGERS TIMELINE -->
+    <section id="managers" class="bg-white border border-slate-200 rounded-xl p-6">
+      <h2 class="text-xl font-bold text-slate-950 mb-4">Manager Timeline</h2>
+      <div id="managersList" class="grid md:grid-cols-2 gap-4 text-sm"></div>
     </section>
   </main>
 
-  <footer class="max-w-6xl mx-auto px-4 py-6 text-xs text-slate-500 border-t border-slate-200">
-    Football data provided by the Football-Data.org API (when synced to <code>./data/latest-pl.json</code>) and verified snapshot data.
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 py-6 text-xs text-slate-500 flex flex-col sm:flex-row justify-between gap-2">
+      <span>Fulham FC Archive · GitHub Pages Single-File Build</span>
+      <span>Football data provided by the Football-Data.org API (when synced to <code>./data/latest-pl.json</code>).</span>
+    </div>
   </footer>
 
   <script>
@@ -136,11 +203,31 @@
     ];
 
     const ARCHIVES = {
-      "2026/27": { title: "2026/27 Premier League (In Progress)", summary: "Currently 17th after Matchweek 16 (2W-7D-7L, 13 pts), heading into Craven Cottage fixtures against Brighton and Arsenal." },
-      "2025/26": { title: "2025/26 Archive", summary: "Historical season archive placeholder—add final club stats here or sync via JSON." },
-      "2024/25": { title: "2024/25 Archive", summary: "Historical season archive placeholder—add final club stats here or sync via JSON." },
-      "2023/24": { title: "2023/24 Archive", summary: "Historical season archive placeholder—add final club stats here or sync via JSON." },
-      "2022/23": { title: "2022/23 Archive", summary: "Top-half Premier League return campaign under Marco Silva." }
+      "2026/27": {
+        title: "2026/27 Premier League (In Progress)",
+        badge: "Active",
+        summary: "Sitting 17th on 13 points after Matchweek 16 (2W–7D–7L, GF 15, GA 23). Back-to-back home tests against Brighton & Hove Albion and Arsenal close out the calendar year."
+      },
+      "2025/26": {
+        title: "2025/26 Premier League Archive",
+        badge: "Completed",
+        summary: "Completed season archive slot. Populate final table placement, top scorer, and cup run details here or merge via your data pipeline."
+      },
+      "2024/25": {
+        title: "2024/25 Premier League Archive",
+        badge: "Completed",
+        summary: "Completed season archive slot. Add final points tally, European push notes, and standout Craven Cottage results."
+      },
+      "2023/24": {
+        title: "2023/24 Premier League Archive",
+        badge: "Completed",
+        summary: "Mid-table Premier League campaign under Marco Silva, including a Carabao Cup semi-final run."
+      },
+      "2022/23": {
+        title: "2022/23 Premier League Archive",
+        badge: "Completed",
+        summary: "Promoted back to the Premier League and finished comfortably in the top half (10th place)."
+      }
     };
 
     const UPCOMING = [
@@ -155,8 +242,13 @@
       { match: "Tottenham Hotspur 1–1 Fulham", meta: "MW13 · Thu, Dec 3, 2026" }
     ];
 
+    const NEWS = [
+      { title: "Boxing Day test at SW6", body: "Fulham look to snap a two-game league skid when high-flying Brighton visit Craven Cottage." },
+      { title: "Automated JSON sync ready", body: "GitHub Actions writes ./data/latest-pl.json; if absent, the hub safely falls back to the verified MW16 table." }
+    ];
+
     const MANAGERS = [
-      { name: "Marco Silva", period: "2021–present", note: "Guided Fulham's 2022/23 return and ongoing Premier League campaigns." }
+      { name: "Marco Silva", tenure: "July 2021 – Present", summary: "Championship title winner (2021/22), 10th-place Premier League return (2022/23), and ongoing top-flight stewardship." }
     ];
 
     let liveMatches = null;
@@ -170,7 +262,7 @@
       }
       gwSelect.disabled = false;
       const maxGw = liveMatches?.length
-        ? Math.max(...liveMatches.map(m => m.matchday || 1))
+        ? Math.max(...liveMatches.map(m => Number(m.matchday) || 1))
         : 16;
       for (let gw = 1; gw <= Math.min(maxGw, 38); gw++) {
         const opt = document.createElement("option");
@@ -229,22 +321,22 @@
 
       let rows = FALLBACK_STANDINGS_26_27;
       if (season !== "2026/27") {
-        note.textContent = `${ARCHIVES[season].title}: ${ARCHIVES[season].summary}`;
+        note.textContent = `${ARCHIVES[season].title} — Gameweek recalculation applies to the active 2026/27 season.`;
       } else if (Array.isArray(liveMatches) && liveMatches.length > 0) {
         rows = computeTableFromMatches(liveMatches, gw, venue);
-        note.textContent = `Showing live JSON data from ./data/latest-pl.json (${venue} filter, ${gw === "ALL" ? "all finished matches" : "through MW" + gw}).`;
+        note.textContent = `Live JSON data from ./data/latest-pl.json (${venue} split, ${gw === "ALL" ? "all finished matches" : "through MW" + gw}).`;
       } else {
         note.textContent = venue === "ALL"
-          ? "Showing verified 2026/27 Matchweek 16 snapshot (20 clubs). Venue splits require ./data/latest-pl.json."
-          : "Venue split recalculation requires ./data/latest-pl.json from the GitHub Action; showing MW16 snapshot.";
+          ? "Verified 2026/27 Matchweek 16 snapshot (20 clubs). Commit ./data/latest-pl.json via GitHub Actions for live gameweek & venue recalculation."
+          : "Venue splits require ./data/latest-pl.json from GitHub Actions; displaying MW16 overall snapshot.";
       }
 
       tbody.innerHTML = rows.map(r => {
         const isFulham = r.club.includes("Fulham");
         return `
-          <tr class="${isFulham ? "bg-amber-50 font-semibold" : ""}">
+          <tr class="${isFulham ? "bg-amber-50 font-semibold" : "hover:bg-slate-50"}">
             <td class="py-2.5 px-3">${r.pos}</td>
-            <td class="py-2.5 px-3">${r.club}</td>
+            <td class="py-2.5 px-3">${r.club}${isFulham ? ' <span class="ml-1.5 text-[10px] uppercase px-1.5 py-0.5 rounded bg-neutral-900 text-white">FFC</span>' : ""}</td>
             <td class="py-2.5 px-3 text-right">${r.p}</td>
             <td class="py-2.5 px-3 text-right">${r.w}</td>
             <td class="py-2.5 px-3 text-right">${r.d}</td>
@@ -252,7 +344,7 @@
             <td class="py-2.5 px-3 text-right">${r.gf}</td>
             <td class="py-2.5 px-3 text-right">${r.ga}</td>
             <td class="py-2.5 px-3 text-right">${r.gd > 0 ? "+" + r.gd : r.gd}</td>
-            <td class="py-2.5 px-3 text-right font-semibold">${r.pts}</td>
+            <td class="py-2.5 px-3 text-right font-bold">${r.pts}</td>
           </tr>
         `;
       }).join("");
@@ -262,17 +354,36 @@
       const btns = document.getElementById("archiveButtons");
       const card = document.getElementById("archiveCard");
       btns.innerHTML = Object.keys(ARCHIVES).map(k => `
-        <button class="px-3 py-1.5 rounded-lg text-sm border ${k === activeKey ? "bg-neutral-900 text-white border-neutral-900" : "bg-white text-slate-700 border-slate-300"}" data-arch="${k}">${k}</button>
+        <button class="px-3 py-1.5 rounded-lg text-sm font-medium border ${k === activeKey ? "bg-slate-950 text-white border-slate-950" : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"}" data-arch="${k}">${k}</button>
       `).join("");
       const item = ARCHIVES[activeKey];
-      card.innerHTML = `<h3 class="text-lg font-semibold">${item.title}</h3><p class="text-slate-600">${item.summary}</p>`;
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h3 class="text-lg font-bold">${item.title}</h3>
+          <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 font-medium">${item.badge}</span>
+        </div>
+        <p class="text-slate-600 text-sm">${item.summary}</p>
+      `;
       btns.querySelectorAll("button").forEach(b => b.addEventListener("click", () => renderArchives(b.dataset.arch)));
     }
 
     function renderLists() {
-      document.getElementById("upcomingList").innerHTML = UPCOMING.map(x => `<li class="py-3"><div class="font-medium">${x.match}</div><div class="text-xs text-slate-500">${x.meta}</div></li>`).join("");
-      document.getElementById("resultsList").innerHTML = RESULTS.map(x => `<li class="py-3"><div class="font-medium">${x.match}</div><div class="text-xs text-slate-500">${x.meta}</div></li>`).join("");
-      document.getElementById("managersList").innerHTML = MANAGERS.map(m => `<li class="border-l-2 border-neutral-900 pl-4"><div class="font-semibold">${m.name} <span class="text-slate-500 font-normal">(${m.period})</span></div><div class="text-slate-600">${m.note}</div></li>`).join("");
+      document.getElementById("upcomingList").innerHTML = UPCOMING.map(x => `
+        <li class="py-3"><div class="font-semibold text-slate-900">${x.match}</div><div class="text-xs text-slate-500 mt-0.5">${x.meta}</div></li>
+      `).join("");
+      document.getElementById("resultsList").innerHTML = RESULTS.map(x => `
+        <li class="py-3"><div class="font-semibold text-slate-900">${x.match}</div><div class="text-xs text-slate-500 mt-0.5">${x.meta}</div></li>
+      `).join("");
+      document.getElementById("newsList").innerHTML = NEWS.map(n => `
+        <li class="p-3 rounded-lg bg-slate-50 border border-slate-200"><div class="font-semibold text-slate-900">${n.title}</div><div class="text-xs text-slate-600 mt-1">${n.body}</div></li>
+      `).join("");
+      document.getElementById("managersList").innerHTML = MANAGERS.map(m => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+          <div class="font-bold text-slate-950">${m.name}</div>
+          <div class="text-xs text-slate-500 mb-1.5">${m.tenure}</div>
+          <p class="text-slate-600">${m.summary}</p>
+        </div>
+      `).join("");
     }
 
     async function loadLocalJsonSnapshot() {
@@ -282,7 +393,7 @@
         const data = await res.json();
         if (Array.isArray(data?.matches) && data.matches.length > 0) {
           liveMatches = data.matches;
-          document.getElementById("syncStatus").textContent = "Live sync active (./data/latest-pl.json)";
+          document.getElementById("syncStatus").textContent = "Live sync active: ./data/latest-pl.json";
           populateGameweekOptions(document.getElementById("seasonSelect").value);
           renderStandings();
         }
@@ -290,17 +401,6 @@
         // Keep built-in snapshot without throwing console errors
       }
     }
-
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const tab = btn.dataset.tab;
-        ["standings", "archives", "fixtures", "managers"].forEach(t => {
-          document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
-        });
-      });
-    });
 
     document.getElementById("seasonSelect").addEventListener("change", (e) => {
       populateGameweekOptions(e.target.value);
